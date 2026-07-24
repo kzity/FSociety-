@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: fsociety-proxy
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_NAME
+        value: FSociety
+      - key: RATE_LIMIT_MAX
+        value: "90"
+      - key: REQUEST_TIMEOUT_MS
+        value: "22000"

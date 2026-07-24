@@ -1,0 +1,36 @@
+{
+  "name": "fsociety-privacy-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Privacy-focused DuckDuckGo search and sanitized Tor reader for Render",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js",
+    "dev": "NODE_ENV=development node --watch server.js",
+    "ci": "npm run check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "cheerio": "^1.0.0",
+    "compression": "^1.7.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "sanitize-html": "^2.14.0",
+    "socks-proxy-agent": "^8.0.5"
+  },
+  "license": "MIT",
+  "keywords": [
+    "privacy",
+    "tor",
+    "duckduckgo",
+    "proxy",
+    "render",
+    "reader-mode"
+  ]
+}

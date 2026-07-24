@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Private DuckDuckGo search routed through Tor">
+  <title>FSociety</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FSociety home">
+      <span class="brand-mark">F</span>
+      <span>FSOCIETY <b>PROXY</b></span>
+    </a>
+    <div id="statusPill" class="status-pill loading"><span></span>Checking Tor</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">PRIVATE SEARCH / SANITIZED READER</div>
+      <h1>Search the web.<br><em>Leave less behind.</em></h1>
+      <p class="lead">Queries travel to DuckDuckGo through Tor. Pages open in a stripped reader that blocks remote scripts, cookies, forms and trackers.</p>
+
+      <form id="searchForm" class="search-shell" autocomplete="off">
+        <label class="sr-only" for="query">Search privately</label>
+        <div class="search-icon" aria-hidden="true">⌕</div>
+        <input id="query" name="q" maxlength="300" placeholder="Search anything or paste a website URL" autofocus>
+        <button type="submit">Search <kbd>↵</kbd></button>
+      </form>
+
+      <div class="privacy-row" aria-label="Privacy features">
+        <span>TOR EGRESS</span><i></i><span>REMOTE DNS</span><i></i><span>NO COOKIES</span><i></i><span>NO REMOTE JS</span>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard">
+      <article class="metric">
+        <span class="metric-number">01</span>
+        <h2>Search privately</h2>
+        <p>DuckDuckGo receives the Tor exit address, not the visitor's direct IP address.</p>
+      </article>
+      <article class="metric">
+        <span class="metric-number">02</span>
+        <h2>Read safely</h2>
+        <p>Remote JavaScript, forms, embeds, styling and common tracking surfaces are removed.</p>
+      </article>
+      <article class="metric">
+        <span class="metric-number">03</span>
+        <h2>Leak less</h2>
+        <p>Images and links stay inside the reader proxy rather than loading directly in your browser.</p>
+      </article>
+    </section>
+
+    <section id="resultsSection" class="results-section" hidden>
+      <div class="results-head">
+        <div>
+          <span class="eyebrow">PRIVATE RESULTS</span>
+          <h2 id="resultsTitle">Search results</h2>
+        </div>
+        <span id="resultCount" class="result-count"></span>
+      </div>
+      <div id="urlShortcut"></div>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Reality check:</strong> Render terminates inbound HTTPS and can see connection metadata. Target sites see a Tor exit. This is a privacy layer, not a mathematical anonymity guarantee.</p>
+  </footer>
+
+  <template id="resultTemplate">
+    <article class="result-card">
+      <div class="result-site"></div>
+      <h3><a></a></h3>
+      <p></p>
+      <div class="result-actions">
+        <a class="private-open">Open in private reader <span>↗</span></a>
+      </div>
+    </article>
+  </template>
+  <script src="/app.js" defer></script>
+</body>
+</html>
